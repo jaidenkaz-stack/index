@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Палау дайын</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(270deg, #f9fafb, #e0f2fe, #fef9c3, #fee2e2);
+      background-size: 800% 800%;
+      animation: gradientBG 20s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .fade-in {
+      animation: fadeIn 2s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9);}
+      to { opacity: 1; transform: scale(1);}
+    }
+
+    .blink {
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    .pop {
+      animation: pop 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+  <div class="text-center">
+    <h1 class="text-4xl font-bold mb-6 text-gray-800">⏳ Палау дайын болады:</h1>
+    <div id="timer" class="text-6xl font-mono font-semibold text-gray-900 tracking-widest"></div>
+    <div id="ready" class="hidden mt-10 text-7xl font-extrabold text-green-600 fade-in pop">ДАЙЫН ✅</div>
+    <p id="address" class="hidden mt-6 text-2xl text-gray-800 fade-in">📍 Тобаяков 25, кв 106</p>
+  </div>
+
+  <script>
+    function updateTimer() {
+      const now = new Date();
+      const target = new Date();
+      target.setHours(23, 45, 0, 0);
+
+      if (now > target) {
+        // Если уже позже 23:45 → переносим на завтра
+        target.setDate(target.getDate() + 1);
+      }
+
+      const diff = target - now;
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      // мигающее двоеточие
+      const colon = `<span class="blink">:</span>`;
+
+      document.getElementById("timer").innerHTML =
+        `${hours.toString().padStart(2, '0')}${colon}${minutes.toString().padStart(2,'0')}${colon}${seconds.toString().padStart(2,'0')}`;
+
+      // Когда ровно 23:45 → показываем "ДАЙЫН"
+      if (diff <= 0) {
+        document.getElementById("timer").classList.add("hidden");
+        document.getElementById("ready").classList.remove("hidden");
+        document.getElementById("address").classList.remove("hidden");
+      }
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+  </script>
+</body>
+</html>
